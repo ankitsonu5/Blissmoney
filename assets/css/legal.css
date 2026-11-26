@@ -110,8 +110,12 @@ body.legal-page {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
   gap: clamp(36px, 6vw, 86px);
-  padding: clamp(52px, 7vw, 96px) 0;
+  padding: clamp(36px, 4.5vw, 60px) 0;
   align-items: start;
+}
+
+.legal-layout--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .legal-nav {
@@ -143,13 +147,17 @@ body.legal-page {
 .legal-content { min-width: 0; }
 
 .legal-section + .legal-section {
-  margin-top: clamp(42px, 6vw, 72px);
-  padding-top: clamp(42px, 6vw, 72px);
+  margin-top: clamp(24px, 3vw, 34px);
+  padding-top: clamp(24px, 3vw, 34px);
   border-top: 1px solid var(--legal-line);
 }
 
+.legal-section > :last-child {
+  margin-bottom: 0;
+}
+
 .legal-section h2 {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   font-size: clamp(1.55rem, 2.8vw, 2.35rem);
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -157,7 +165,7 @@ body.legal-page {
 }
 
 .legal-section h3 {
-  margin: 30px 0 12px;
+  margin: 22px 0 10px;
   font-size: 1.02rem;
   font-weight: 700;
 }
@@ -166,13 +174,17 @@ body.legal-page {
 .legal-section li {
   color: var(--legal-muted);
   font-size: 0.94rem;
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
-.legal-section p { margin: 0 0 16px; }
+.legal-section p { margin: 0 0 12px; }
 .legal-section ul,
-.legal-section ol { margin: 14px 0 0; padding-left: 22px; }
-.legal-section li + li { margin-top: 8px; }
+.legal-section ol { margin: 10px 0 12px; padding-left: 22px; }
+.legal-section ul ul,
+.legal-section ol ul,
+.legal-section ul ol,
+.legal-section ol ol { margin: 6px 0 6px; }
+.legal-section li + li { margin-top: 6px; }
 
 .legal-note,
 .legal-contact {
@@ -189,9 +201,13 @@ body.legal-page {
 
 .legal-table-wrap {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 16px;
   overflow-x: auto;
   border: 1px solid var(--legal-line);
+}
+
+.legal-table-wrap + p {
+  margin-top: 14px;
 }
 
 .legal-table {

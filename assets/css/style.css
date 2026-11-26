@@ -2156,7 +2156,7 @@ body.menu-is-open .floating-actions {
   flex: 1;
   width: auto;
   max-width: none;
-  height: clamp(480px, 34vw, 530px);
+  height: clamp(540px, min(44vw, 78vh), 680px);
   border-radius: 8px 0 0 8px;
   overflow: hidden;
   box-shadow: -12px 20px 45px rgba(13, 37, 30, 0.12), 0 4px 14px rgba(0, 0, 0, 0.05);
@@ -2315,14 +2315,14 @@ body.menu-is-open .floating-actions {
 /* Desktop pin: keep card nicely proportioned and vertically centered */
 @media (min-width: 993px) {
   .disciplines-stage {
-    height: clamp(480px, 34vw, 530px);
+    height: clamp(540px, min(44vw, 78vh), 680px);
   }
 }
 
-/* 1920px screen & 100% scale only: slightly taller card (does not affect 125% scale / 1536px or smaller screens) */
+/* 1920px screen & 100% scale only: taller card matching image aspect ratio */
 @media (min-width: 1800px) {
   .disciplines-stage {
-    height: 585px;
+    height: clamp(640px, 78vh, 760px);
   }
 }
 
@@ -2363,7 +2363,7 @@ body.menu-is-open .floating-actions {
   .disciplines-stage {
     flex: none;
     width: 100%;
-    height: 500px;
+    height: 560px;
     order: 1;
     border-radius: 8px;
   }
@@ -2379,7 +2379,7 @@ body.menu-is-open .floating-actions {
   }
 
   .disciplines-stage {
-    height: 520px;
+    height: 580px;
     border-radius: 6px;
   }
 
@@ -4290,4 +4290,76 @@ body.menu-is-open .floating-actions {
 }
 .foot-regulatory p.foot-legal-links a:hover {
   text-decoration: underline;
+}
+
+/* Structured regulatory disclosure layout (index.html footer) */
+.foot-regulatory--structured {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.8);
+}
+
+.foot-regulatory--structured p {
+  margin: 0;
+  padding: 0;
+}
+
+.foot-regulatory--structured p + p {
+  margin-top: 11px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.foot-regulatory--structured strong {
+  font-weight: 700;
+  color: rgba(244, 241, 234, 0.96);
+}
+
+.foot-regulatory--structured .foot-reg-heading {
+  font-family: var(--font-family-base, 'Raleway', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f4f1ea;
+  margin: 22px 0 10px;
+  letter-spacing: 0.01em;
+}
+
+.foot-regulatory--structured a {
+  color: #2ce0aa;
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 224, 170, 0.55);
+  text-underline-offset: 3px;
+}
+
+.foot-regulatory--structured a:hover {
+  color: #6df0c7;
+  text-decoration-color: currentColor;
+}
+
+.foot-regulatory--structured p.foot-legal-links {
+  margin-top: 0;
+  font-size: 0.86rem;
+  line-height: 1.8;
+}
+
+.foot-regulatory--structured p.foot-legal-links a {
+  text-decoration: underline;
+  text-decoration-color: rgba(44, 224, 170, 0.5);
+  white-space: nowrap;
+}
+
+.foot-regulatory--structured p.foot-legal-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 768px) {
+  .foot-regulatory--structured p + p {
+    margin-top: 10px;
+    padding-top: 0;
+  }
+
+  .foot-regulatory--structured .foot-reg-heading {
+    margin: 18px 0 8px;
+  }
 }
