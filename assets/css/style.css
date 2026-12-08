@@ -1030,6 +1030,7 @@ body.menu-is-open .floating-actions {
     flex-direction: row;
     gap: 14px;
     transform: none;
+    align-self: center;
   }
 
   .stacked-deck {
@@ -1629,9 +1630,23 @@ body.menu-is-open .floating-actions {
   background-color: #FFFFFF;
   color: #0D251E;
   padding: clamp(90px, 8vw, 140px) 0 clamp(100px, 10vw, 160px);
-  overflow: hidden;
+  overflow-x: clip;
   width: 100%;
   box-sizing: border-box;
+}
+
+.steps-scroll {
+  position: relative;
+  width: 100%;
+  background-color: transparent;
+}
+
+.steps-sticky-box {
+  position: sticky;
+  top: var(--steps-pin-top, 50vh);
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 2;
 }
 
 .steps-container {
@@ -1716,6 +1731,10 @@ body.menu-is-open .floating-actions {
   padding: 0;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
+}
+
+.steps-dot-num {
+  display: none;
 }
 
 .steps-dot:hover {
@@ -1954,6 +1973,43 @@ body.menu-is-open .floating-actions {
     align-self: center;
   }
 
+  #how-we-work .steps-controls {
+    gap: 12px;
+  }
+
+  #how-we-work .steps-dot {
+    width: 35px;
+    height: 35px;
+    border: 1.5px solid #666666;
+    background-color: transparent;
+    color: #333333;
+    font-family: var(--font-family-base);
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #how-we-work .steps-dot-num {
+    display: inline;
+    line-height: 1;
+  }
+
+  #how-we-work .steps-dot:hover {
+    border-color: #0CAF80;
+    color: #0CAF80;
+    transform: scale(1.08);
+  }
+
+  #how-we-work .steps-dot.active {
+    background-color: #0CAF80;
+    border-color: #0CAF80;
+    color: #0D251E;
+    transform: scale(1.05);
+    box-shadow: 0 0 14px rgba(12, 175, 128, 0.45);
+  }
+
   .steps-stacked-deck {
     width: 100%;
     max-width: 700px;
@@ -1971,6 +2027,11 @@ body.menu-is-open .floating-actions {
 
   .steps-section {
     padding: 60px 16px 80px;
+  }
+
+  .steps-section .steps-container {
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .steps-stacked-deck {
@@ -2378,8 +2439,24 @@ body.menu-is-open .floating-actions {
     padding: 0;
   }
 
+  .disciplines-wrapper {
+    gap: 18px;
+  }
+
+  .disciplines-nav {
+    gap: 7px;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .discipline-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
   .disciplines-stage {
-    height: 580px;
+    height: clamp(360px, 60svh, 460px);
     border-radius: 6px;
   }
 

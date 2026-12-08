@@ -27,8 +27,19 @@
       sessionStorage.removeItem('bm_popup_dismissed');
     } catch (e) {}
 
+    function hasBlockingModalOpen() {
+      var consultModal = document.getElementById('consultationModal');
+      var portalModal = document.getElementById('portalModal');
+      return Boolean(
+        window.bmSuppressLeadPopup ||
+        (consultModal && (consultModal.classList.contains('is-open') || consultModal.classList.contains('is-active'))) ||
+        (portalModal && (portalModal.classList.contains('is-open') || portalModal.classList.contains('is-active')))
+      );
+    }
+
     // Public method to force open popup
     window.bmShowPopup = function (forceStep) {
+      if (hasBlockingModalOpen()) return;
       if (forceStep === 2) {
         showStep(2);
       } else {
@@ -141,14 +152,17 @@
       }
     });
 
-    // Trigger on every page load and refresh after 2 seconds
+    // Delay promotional popup longer on mobile so visitors see the hero registration line and CTA first
+    var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    var popupDelayMs = isMobileViewport ? 25000 : 10000;
+
     setTimeout(function () {
-      if (!popup.classList.contains('is-visible')) {
+      if (!popup.classList.contains('is-visible') && !hasBlockingModalOpen()) {
         showStep(1);
         popup.classList.add('is-visible');
         document.body.classList.add('bm-popup-active');
       }
-    }, 10000);
+    }, popupDelayMs);
   }
 
   if (document.readyState === 'loading') {

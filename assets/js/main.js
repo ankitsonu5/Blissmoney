@@ -172,12 +172,89 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    const scroller = document.getElementById("stepsScroll");
+    const stickyBox = scroller
+      ? scroller.querySelector(".steps-sticky-box") || scroller
+      : null;
+    const stepsStackedDeck = document.querySelector(".steps-stacked-deck");
+    let stepPx = 0;
+    let pinTop = 0;
+    let clickLockUntil = 0;
+
+    function layoutPin() {
+      if (!scroller || !stickyBox) return;
+      const section =
+        scroller.closest(".steps-section") || scroller.parentElement;
+      stepPx = Math.max(220, Math.round(window.innerHeight * 0.45));
+      const boxHeight = stickyBox.offsetHeight || 420;
+
+      // Vertically center the showcase card in the viewport
+      pinTop = Math.max(10, Math.round((window.innerHeight - boxHeight) / 2));
+      stickyBox.style.setProperty("--steps-pin-top", pinTop + "px");
+
+      // Pin through steps 1 to 6 (indices 0 to 5), then smoothly unpin right after step 6
+      scroller.style.height =
+        boxHeight + stepPx * (cards.length - 1 + 0.6) + "px";
+
+      if (section) {
+        const bottomClearance = Math.max(
+          120,
+          window.innerHeight - pinTop - boxHeight + 80,
+        );
+        section.style.paddingBottom = bottomClearance + "px";
+      }
+    }
+
+    function syncToScroll() {
+      if (!scroller || !stepPx || Date.now() < clickLockUntil) return;
+      const scrolled = pinTop - scroller.getBoundingClientRect().top;
+      const idx = Math.min(
+        cards.length - 1,
+        Math.max(0, Math.floor(scrolled / stepPx)),
+      );
+      if (idx !== currentIndex) updateDeck(idx);
+    }
+
+    function scrollToStep(targetIndex) {
+      if (scroller && stepPx) {
+        clickLockUntil = Date.now() + 900;
+        const scrollerTop =
+          scroller.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: scrollerTop - pinTop + (targetIndex + 0.2) * stepPx,
+          behavior: "smooth",
+        });
+      }
+      updateDeck(targetIndex);
+    }
+
+    if (scroller && stickyBox) {
+      let ticking = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            syncToScroll();
+            ticking = false;
+          });
+        },
+        { passive: true },
+      );
+
+      window.addEventListener("resize", () => {
+        layoutPin();
+        syncToScroll();
+      });
+    }
+
     // Attach click events to dots
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
         const targetIndex = parseInt(dot.getAttribute("data-step"), 10);
         if (!isNaN(targetIndex) && targetIndex !== currentIndex) {
-          updateDeck(targetIndex);
+          scrollToStep(targetIndex);
         }
       });
     });
@@ -187,25 +264,30 @@ document.addEventListener("DOMContentLoaded", () => {
       card.addEventListener("click", () => {
         if (idx === currentIndex) {
           const nextIndex = (currentIndex + 1) % cards.length;
-          updateDeck(nextIndex);
+          scrollToStep(nextIndex);
         } else if (idx > currentIndex) {
-          updateDeck(idx);
+          scrollToStep(idx);
         }
       });
     });
 
-    const stepsStackedDeck = document.querySelector(".steps-stacked-deck");
     if (stepsStackedDeck) {
       stepsStackedDeck.addEventListener("click", (e) => {
         if (e.target === stepsStackedDeck) {
           const nextIndex = (currentIndex + 1) % cards.length;
-          updateDeck(nextIndex);
+          scrollToStep(nextIndex);
         }
       });
     }
 
     // Initialize deck with first step active (all 6 cards present)
     updateDeck(0);
+    layoutPin();
+    syncToScroll();
+    window.addEventListener("load", () => {
+      layoutPin();
+      syncToScroll();
+    });
   }
 
   initStepsDeck();
@@ -569,9 +651,12 @@ document.addEventListener("DOMContentLoaded", () => {
         scroller.closest(".disciplines-section") || scroller.parentElement;
       const stage = scroller.querySelector(".disciplines-stage");
       stepPx = Math.max(260, Math.round(window.innerHeight * 0.55));
-      const boxHeight = stage
-        ? stage.offsetHeight
-        : stickyBox.offsetHeight || 500;
+      const boxHeight =
+        window.innerWidth <= 992
+          ? stickyBox.offsetHeight || (stage ? stage.offsetHeight : 500)
+          : stage
+            ? stage.offsetHeight
+            : stickyBox.offsetHeight || 500;
 
       // Vertically center the showcase card in the viewport
       pinTop = Math.max(10, Math.round((window.innerHeight - boxHeight) / 2));
@@ -1302,6 +1387,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const successSummary = document.getElementById("successSummaryText");
 
     const openModal = () => {
+      window.bmSuppressLeadPopup = true;
+      if (typeof window.bmClosePopup === "function") {
+        window.bmClosePopup();
+      }
       markFormStartTime(form, true);
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
@@ -1406,7 +1495,7 @@ document.addEventListener("DOMContentLoaded", () => {
               form.style.display = "none";
               successState.style.display = "flex";
               if (successSummary) {
-                successSummary.textContent = `Thank you, ${nameVal}! Our Senior Wealth Advisory team has received your request and will reach out to you at ${phoneVal || "your provided contact"} within 24 business hours.`;
+                successSummary.textContent = `Thank you, ${nameVal}! We have received your request and our team will call you at ${phoneVal || "your provided contact"} within 24 business hours.`;
               }
             }
           })
@@ -1461,8 +1550,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div id="portalNotice" style="display: none; margin-top: 14px; padding: 12px 14px; background: rgba(12, 175, 128, 0.12); border: 1px solid rgba(12, 175, 128, 0.4); border-radius: 8px; font-size: 0.85rem; color: #D1E3DC; line-height: 1.5; text-align: center;">
               Client onboarding is currently by private invitation. For immediate portfolio inquiries or access credentials, please connect with your advisory team:
               <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-                <a href="https://wa.me/916364833952" target="_blank" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 12px; color: #0CAF80; border-color: rgba(12, 175, 128, 0.5);">WhatsApp Advisory</a>
-                <a href="mailto:hello@blissmoney.in" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 12px; color: #0CAF80; border-color: rgba(12, 175, 128, 0.5);">Email Support</a>
+                <a href="https://wa.me/916364833953" target="_blank" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 12px; color: #0CAF80; border-color: rgba(12, 175, 128, 0.5);">WhatsApp chat</a>
+                <a href="mailto:contact@blissmoney.in" class="btn btn-sm btn-outline" style="font-size: 0.8rem; padding: 6px 12px; color: #0CAF80; border-color: rgba(12, 175, 128, 0.5);">Email Support</a>
               </div>
             </div>
           </form>
@@ -1488,6 +1577,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     window.openPortalModal = function () {
+      window.bmSuppressLeadPopup = true;
+      if (typeof window.bmClosePopup === "function") {
+        window.bmClosePopup();
+      }
       const modal = createPortalModal();
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
