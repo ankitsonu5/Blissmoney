@@ -2280,7 +2280,14 @@ body.menu-is-open .floating-actions {
   transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Card 7 (Alternative Investment Strategies) - Align top so face is fully visible */
+/* Card 1 (Global & Cross-Border Investing) & Card 2 (Loan Syndication) - Balanced top framing */
+.discipline-card[data-card="0"] .discipline-img,
+.discipline-card[data-card="1"] .discipline-img {
+  object-position: center 20%;
+}
+
+/* Card 5 (Risk & Protection Planning) & Card 7 - Align top so face/head is fully visible */
+.discipline-card[data-card="4"] .discipline-img,
 .discipline-card[data-card="6"] .discipline-img {
   object-position: center top;
 }
