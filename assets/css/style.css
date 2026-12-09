@@ -2286,10 +2286,19 @@ body.menu-is-open .floating-actions {
   object-position: center 20%;
 }
 
-/* Card 5 (Risk & Protection Planning) & Card 7 - Align top so face/head is fully visible */
-.discipline-card[data-card="4"] .discipline-img,
-.discipline-card[data-card="6"] .discipline-img {
+/* Card 4 (Comprehensive Financial Planning) - Shift image slightly upward */
+.discipline-card[data-card="3"] .discipline-img {
+  object-position: center 80%;
+}
+
+/* Card 5 (Risk & Protection Planning) - Align top so face/head is fully visible */
+.discipline-card[data-card="4"] .discipline-img {
   object-position: center top;
+}
+
+/* Card 7 (Tax Planning & CA Coordination) - Shift upward to frame team and table cleanly */
+.discipline-card[data-card="6"] .discipline-img {
+  object-position: center 60%;
 }
 
 /* Dark Gradient Overlay for text contrast */
